@@ -1,0 +1,81 @@
+1.静态链接
+readelf -a a.out //查看所有信息
+readelf -S a.out //查看section head table
+readelf -s a.out //查看.symtab
+readelf -r a.out //查看动态库重定位表
+readelf -d a.out　//dynamic段
+objdump -D a.out //查看汇编
+objdump -h a.out //查看段信息
+objdump -s a.out　//查看每个段内容
+objdump -R a.out　//查看需要重定位信息
+nm a.out　//查看所有符号
+unix/linux采用ELF格式(Executable and Linkable Format)，windows采用PE(Portable Executable)格式
+linux采用.o后缀，windows采用.obj
+2.可重定位目标文件
+ELF Header:
+  Machine: Intel 80386
+  Start of section headers:1244
+  Number of section headers:17
+Section Headers:
+  .text
+  .data
+  .rel.txt
+   .symtab
+   .strtab
+3.强符号和弱符号
+函数和初始化的全局变量是强符号，未初始化的全局变量是弱符号．bss和COMMON,优先使用强符号，不能定义多个强符号
+强弱符号规则
+-fno-common
+4.静态链接过程
+链接脚本
+合并相同段
+合并符号表到全局符号表
+计算每个段的初始地址，计算段中每个符号的虚拟地址
+根据符号表和重定位表进行重定位
+5.可执行文件
+ELF Header:
+　　Entry point address:0x3c0
+    Start of program headers:52
+    Number of program headers:9
+Program Headers:
+  .text .rodata .dynsym .plt  //text segment
+  .data .bss .got     //data segment
+6.linux系统静态链接
+64位系统进程地址空间分布
+ld -verbose
+7.静态库链接
+ar -rc lib.a lib.o lib2.o
+ar -x lib.a //解压静态库
+ar -t lib.a //查看静态库内容
+linux采用.a后缀，windows采用.lib
+8.动态库链接
+动态库简介　静态库缺点：printf.o还是有很多拷贝，静态库修改要重新编译可执行文件
+动态链接和静态链接相比性能损失大约在5%以下
+/usr/bin/gcc -fPIC -shared a.c a1.c -o liba.so -m32
+linux采用.so后缀，windows采用.dll
+9.动态库编译成位置无关代码的４种情况
+cat /proc/1212/maps //查看进程地址空间
+/lib/x86_64-linux-gnu/ld-2.27.so
+10.动态库文件结构
+ELF Header:
+    Start of program headers:52
+    Start of section headers:1244
+Program Headers:
+Section Headers:
+　　．dynamic //包含动态链接器需要的基本信息，依赖的动态库,动态链接符号表，动态链接重定位表位置，初始代码位置
+　　.dynsym //动态链接需要的符号表
+    .dynstr　//动态链接字符串表
+    .rel.dyn　//变量重定位表
+    .rel.plt　//函数重定位表
+    .got　　//保存全局变量的引用地址
+    .got.plt //保存函数的引用地址
+    .plt //延迟绑定函数
+    ．gnu.hash//加快符号的搜索
+11.动态链接的过程，
+加载可执行文件，根据program header加载每个segment
+根据.interp段加载动态链接器，映射动态链接器到进程地址空间，调到动态链接器入口地址执行，链接器首先自举，
+然后解析可执行文件.dynsym获取依赖的so, 加载所有依赖的so映射到进程地址空间，
+合并所有so的符号表到全局符号表
+遍历可执行文件和每个共享库的重定位表，根据.rel和符号表做重定位修改.got
+完成动态链接后跳到可执行文件入口地址执行
+12.dlopen/dlclose

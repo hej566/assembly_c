@@ -1,0 +1,10 @@
+#!/bin/bash
+
+foo=1
+until [ "$foo" -gt 20 ] && echo over
+do
+  foo=$(($foo+1))
+done
+echo $foo
+
+exit 0

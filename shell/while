@@ -1,0 +1,21 @@
+#!/bin/sh
+
+echo "Enter password"
+read trythis
+
+while [ "$trythis" != "secret" ]; do
+  echo "Sorry, try again"
+  read trythis
+done
+
+foo=1
+
+while [ "$foo" -le 20 ]
+do
+  echo "Here we go again"
+  foo=$(($foo+1))
+done
+echo $foo
+
+exit 0
+

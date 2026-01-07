@@ -1,0 +1,10 @@
+
+AA=2;export AA
+export AA=2
+AA=2 ./showenv
+
+env,export,set
+source
+
+由于父进程在调用 fork 创建子进程时会把自己的环境变量表也复制给子进程，
+

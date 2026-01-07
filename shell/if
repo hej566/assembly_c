@@ -1,0 +1,55 @@
+#!/bin/sh
+
+echo "Is it morning? Please answer yes or no"
+read timeofday
+
+if [ $timeofday = "yes" ]; then
+  echo "Good morning"
+  echo "Good morningx"
+else
+  echo "Good afternoon"
+fi
+
+if [ "$timeofday" = "yes" ]
+then
+  echo "Good morning";echo "Good morningx"
+elif [ "$timeofday" = "no" ]; then
+  echo "Good afternoon"
+else
+  echo "Sorry, $timeofday not recognized. Enter yes or no"
+  exit 1
+fi
+
+if echo 111; then echo "always 111"; fi
+if ./variable; then echo "always variable"; fi
+if echo 111 | cat; then echo "always 111cat"; fi
+
+if :; then echo "always true"; fi
+
+rm -f fred
+if [ -f fred ]; then
+  :
+else
+  echo file fred does not exist
+fi
+
+touch file_one
+rm -f file_two
+
+if [ -f file_one ] && echo "hello" && [ -f file_two ] && echo "there"
+then
+    echo "in if"
+else
+    echo "in else"
+fi
+
+rm -f file_one
+
+if [ -f file_one ] || echo "hello" || echo "there"
+then
+    echo "in if"
+else
+    echo "in else"
+fi
+
+exit 0 

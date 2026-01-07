@@ -1,0 +1,9 @@
+#!/bin/sh
+
+while [ "$1" != "" ]; do
+  echo "$1"
+  shift
+  #shift 3
+done
+
+exit 0

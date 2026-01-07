@@ -1,0 +1,9 @@
+#!/bin/sh
+
+echo $AA
+
+ls
+echo xxx
+ls;echo yyy
+
+#exit 1

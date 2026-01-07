@@ -1,0 +1,30 @@
+#!/bin/sh
+
+myvar="Hi there"
+myvar1=there
+myvar2="45"
+
+echo $(($myvar2+3))
+echo `expr $myvar2+3`
+echo `expr $myvar2 + 3`
+echo `expr $myvar2 = 3`
+
+echo $myvar
+echo "$myvar"
+echo '$myvar'
+echo \$myvar
+echo \\
+echo \$
+echo \'
+echo ${myvar}are
+echo $myvar1
+echo $myvar2
+
+DATE=`date`
+DATE1=$(date)
+IP=$(ls|grep ip)
+echo $DATE
+echo $DATE1
+echo $IP
+
+exit 0

@@ -1,0 +1,22 @@
+#!/bin/sh
+
+VAR=hello
+
+foo() {
+    echo "Function foo is executing"
+    echo $VAR
+    echo $0,$1,$2
+    return 1
+}
+
+echo "script starting"
+foo 11 22
+echo "script ended"
+
+if foo
+then :
+else
+  echo "Function foo return false"
+fi
+
+exit 0

@@ -1,0 +1,13 @@
+#!/bin/sh
+
+touch file_one
+rm -f file_two
+
+[ -f file_one ] && echo "hello" && [ -f file_two ] && echo "there"
+
+echo "----------------------"
+rm -f file_one
+
+([ -f file_one ] || echo "hello") && echo "there"|cat
+
+exit 0
