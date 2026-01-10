@@ -1,5 +1,4 @@
 	.file	"hello.c"
-	.intel_syntax noprefix
 	.text
 	.globl	g
 	.bss
@@ -43,27 +42,26 @@ dd:
 testfunc:
 .LFB0:
 	.cfi_startproc
-	endbr64
-	push	rbp
+	pushq	%rbp
 	.cfi_def_cfa_offset 16
 	.cfi_offset 6, -16
-	mov	rbp, rsp
+	movq	%rsp, %rbp
 	.cfi_def_cfa_register 6
-	sub	rsp, 16
-	mov	DWORD PTR -8[rbp], 5
-	mov	DWORD PTR -4[rbp], 7
-	mov	eax, DWORD PTR -8[rbp]
-	cmp	eax, DWORD PTR -4[rbp]
+	subq	$16, %rsp
+	movl	$5, -4(%rbp)
+	movl	$7, -8(%rbp)
+	movl	-4(%rbp), %eax
+	cmpl	-8(%rbp), %eax
 	jge	.L2
-	lea	rax, .LC0[rip]
-	mov	rdi, rax
-	mov	eax, 0
+	leaq	.LC0(%rip), %rax
+	movq	%rax, %rdi
+	movl	$0, %eax
 	call	printf@PLT
 	jmp	.L4
 .L2:
-	lea	rax, .LC1[rip]
-	mov	rdi, rax
-	mov	eax, 0
+	leaq	.LC1(%rip), %rax
+	movq	%rax, %rdi
+	movl	$0, %eax
 	call	printf@PLT
 .L4:
 	nop
@@ -84,29 +82,28 @@ testfunc:
 testfloat:
 .LFB1:
 	.cfi_startproc
-	endbr64
-	push	rbp
+	pushq	%rbp
 	.cfi_def_cfa_offset 16
 	.cfi_offset 6, -16
-	mov	rbp, rsp
+	movq	%rsp, %rbp
 	.cfi_def_cfa_register 6
-	sub	rsp, 16
-	movss	xmm0, DWORD PTR .LC2[rip]
-	movss	DWORD PTR -4[rbp], xmm0
-	pxor	xmm1, xmm1
-	cvtss2sd	xmm1, DWORD PTR -4[rbp]
-	movsd	xmm0, QWORD PTR .LC3[rip]
-	comisd	xmm0, xmm1
+	subq	$16, %rsp
+	movss	.LC2(%rip), %xmm0
+	movss	%xmm0, -4(%rbp)
+	pxor	%xmm1, %xmm1
+	cvtss2sd	-4(%rbp), %xmm1
+	movsd	.LC3(%rip), %xmm0
+	comisd	%xmm1, %xmm0
 	jbe	.L10
-	lea	rax, .LC4[rip]
-	mov	rdi, rax
-	mov	eax, 0
+	leaq	.LC4(%rip), %rax
+	movq	%rax, %rdi
+	movl	$0, %eax
 	call	printf@PLT
 	jmp	.L11
 .L10:
-	lea	rax, .LC5[rip]
-	mov	rdi, rax
-	mov	eax, 0
+	leaq	.LC5(%rip), %rax
+	movq	%rax, %rdi
+	movl	$0, %eax
 	call	printf@PLT
 .L11:
 	nop
@@ -125,28 +122,27 @@ testfloat:
 hello:
 .LFB2:
 	.cfi_startproc
-	endbr64
-	push	rbp
+	pushq	%rbp
 	.cfi_def_cfa_offset 16
 	.cfi_offset 6, -16
-	mov	rbp, rsp
+	movq	%rsp, %rbp
 	.cfi_def_cfa_register 6
-	sub	rsp, 16
-	mov	eax, DWORD PTR aa[rip]
-	mov	DWORD PTR -4[rbp], eax
-	mov	eax, DWORD PTR -4[rbp]
-	mov	ecx, eax
-	mov	edx, 2
-	mov	esi, 3
-	lea	rax, .LC6[rip]
-	mov	rdi, rax
-	mov	eax, 0
+	subq	$16, %rsp
+	movl	aa(%rip), %eax
+	movl	%eax, -4(%rbp)
+	movl	-4(%rbp), %eax
+	movl	%eax, %ecx
+	movl	$2, %edx
+	movl	$3, %esi
+	leaq	.LC6(%rip), %rax
+	movq	%rax, %rdi
+	movl	$0, %eax
 	call	printf@PLT
-	mov	eax, 0
+	movl	$0, %eax
 	call	testfunc
-	mov	eax, 0
+	movl	$0, %eax
 	call	testfloat
-	mov	eax, 0
+	movl	$0, %eax
 	leave
 	.cfi_def_cfa 7, 8
 	ret
@@ -161,21 +157,5 @@ hello:
 .LC3:
 	.long	1717986918
 	.long	1074816614
-	.ident	"GCC: (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0"
+	.ident	"GCC: (Debian 14.2.0-19) 14.2.0"
 	.section	.note.GNU-stack,"",@progbits
-	.section	.note.gnu.property,"a"
-	.align 8
-	.long	1f - 0f
-	.long	4f - 1f
-	.long	5
-0:
-	.string	"GNU"
-1:
-	.align 8
-	.long	0xc0000002
-	.long	3f - 2f
-2:
-	.long	0x3
-3:
-	.align 8
-4:
